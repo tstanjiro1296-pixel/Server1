@@ -1,0 +1,33 @@
+services:
+  ubuntu-base-image:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: weblinux-ubuntu:24.04
+    command: ["true"]
+    restart: "no"
+
+  weblinux:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.server
+    container_name: weblinux-server
+    depends_on:
+      ubuntu-base-image:
+        condition: service_completed_successfully
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      WEBLINUX_MODE: docker
+      WEBLINUX_DOCKER_IMAGE: weblinux-ubuntu:24.04
+      WEBLINUX_CONTAINER_MEMORY_MB: 1024
+      WEBLINUX_CONTAINER_CPUS: 1.0
+      WEBLINUX_CONTAINER_PIDS_LIMIT: 256
+      WEBLINUX_SESSION_IDLE_MS: 1800000
+      WEBLINUX_MAX_SESSIONS: 20
+      SESSION_SECRET: ${SESSION_SECRET:-change-me-to-a-long-random-hex-secret}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped

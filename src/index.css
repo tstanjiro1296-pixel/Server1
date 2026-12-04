@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import "@xterm/xterm/css/xterm.css";
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #0a0d12;
+  overflow: hidden;
+}
+
+.xterm {
+  width: 100%;
+  height: 100%;
+}
+
+.xterm-viewport::-webkit-scrollbar {
+  width: 8px;
+}
+
+.xterm-viewport::-webkit-scrollbar-track {
+  background: #0a0d12;
+}
+
+.xterm-viewport::-webkit-scrollbar-thumb {
+  background: #232a36;
+  border-radius: 4px;
+}
+
+.xterm-viewport::-webkit-scrollbar-thumb:hover {
+  background: #364152;
+}

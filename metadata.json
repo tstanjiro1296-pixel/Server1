@@ -1,0 +1,6 @@
+{
+  "name": "WebLinux",
+  "description": "Real browser-based Ubuntu Linux OS terminal connected to a live kernel PTY over WebSocket.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
